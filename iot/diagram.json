@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "author": "Matheus Cuero",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-half",
+      "id": "bb1",
+      "top": -214.2,
+      "left": 156.4,
+      "attrs": { "color": "#eeefed" }
+    },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 28.8, "left": -52.76, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -210.9,
+      "left": 397.8,
+      "attrs": { "temperature": "28.5", "humidity": "65.5" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -211.5,
+      "left": 272.9,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -188, "left": 165.42, "attrs": {} },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "gas1",
+      "top": -196,
+      "left": 223.7,
+      "rotate": 90,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.2", "bb1:bn.1", "black", [ "h19.2", "v-75.5" ] ],
+    [ "bb1:bp.1", "esp:3V3", "red", [ "v-0.9", "h-257.6", "v86.4" ] ],
+    [ "bb1:3b.j", "bb1:bp.2", "red", [ "v0" ] ],
+    [ "bb1:12b.j", "bb1:bn.10", "black", [ "v0" ] ],
+    [ "bb1:28b.j", "bb1:bn.23", "black", [ "v0" ] ],
+    [ "bb1:4b.j", "esp:18", "purple", [ "v0" ] ],
+    [ "bb1:18b.j", "esp:2", "yellow", [ "v0" ] ],
+    [ "bb1:14b.j", "esp:4", "blue", [ "v0" ] ],
+    [ "bb1:26b.j", "esp:15", "green", [ "v0" ] ],
+    [ "bb1:5b.j", "bb1:bn.4", "black", [ "v0" ] ],
+    [ "bb1:20b.j", "bb1:bn.16", "black", [ "v0" ] ],
+    [ "bb1:25b.j", "bb1:bp.20", "red", [ "v0" ] ],
+    [ "bb1:21b.j", "bb1:bp.17", "red", [ "v0" ] ],
+    [ "bb1:11b.j", "bb1:bp.9", "red", [ "v0" ] ],
+    [ "dht1:VCC", "bb1:25b.f", "", [ "$bb" ] ],
+    [ "dht1:SDA", "bb1:26b.f", "", [ "$bb" ] ],
+    [ "dht1:NC", "bb1:27b.f", "", [ "$bb" ] ],
+    [ "dht1:GND", "bb1:28b.f", "", [ "$bb" ] ],
+    [ "ldr1:VCC", "bb1:21b.f", "", [ "$bb" ] ],
+    [ "ldr1:GND", "bb1:20b.f", "", [ "$bb" ] ],
+    [ "ldr1:DO", "bb1:19b.f", "", [ "$bb" ] ],
+    [ "ldr1:AO", "bb1:18b.f", "", [ "$bb" ] ],
+    [ "pir1:VCC", "bb1:3b.f", "", [ "$bb" ] ],
+    [ "pir1:OUT", "bb1:4b.f", "", [ "$bb" ] ],
+    [ "pir1:GND", "bb1:5b.f", "", [ "$bb" ] ],
+    [ "gas1:AOUT", "bb1:14b.f", "", [ "$bb" ] ],
+    [ "gas1:DOUT", "bb1:13b.f", "", [ "$bb" ] ],
+    [ "gas1:GND", "bb1:12b.f", "", [ "$bb" ] ],
+    [ "gas1:VCC", "bb1:11b.f", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}

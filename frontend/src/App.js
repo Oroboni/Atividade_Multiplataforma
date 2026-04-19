@@ -2,146 +2,139 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
 import {
-    LineChart,
-    Line,
-    XAxis,
-    YAxis,
-    Tooltip,
-    CartesianGrid,
-    ResponsiveContainer,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+  ResponsiveContainer,
 } from "recharts";
 
 const API = "http://100.54.90.248:3001";
 
 function App() {
-    const [dados, setDados] = useState([]);
-    const [media, setMedia] = useState({});
-    const [ultimo, setUltimo] = useState(null);
+  const [dados, setDados] = useState([]);
+  const [media, setMedia] = useState({});
+  const [ultimo, setUltimo] = useState(null);
 
-    useEffect(() => {
-        buscarDados();
-        const interval = setInterval(buscarDados, 5000);
-        return () => clearInterval(interval);
-    }, []);
-    const buscarDados = async () => {
-        try {
-            const res = await axios.get(`${API}/dados`);
-            setDados(res.data);
+  useEffect(() => {
+    buscarDados();
+    const interval = setInterval(buscarDados, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
-            if (res.data.length > 0) {
-                setUltimo(res.data[0]);
-            }
+  const buscarDados = async () => {
+    try {
+      const res = await axios.get(`${API}/dados`);
+      setDados(res.data);
 
-            const mediaRes = await axios.get(`${API}/media`);
-            setMedia(mediaRes.data);
-        } catch (err) {
-            console.error(err);
-        }
-    };
+      if (res.data.length > 0) {
+        setUltimo(res.data[0]);
+      }
 
-    const getStatusColor = (status) => {
-        switch (status) {
-            case "normal":
-                return "success";
-            case "alerta":
-                return "warning";
-            case "critico":
-                return "danger";
-            default:
-                return "secondary";
-        }
-    };
+      const mediaRes = await axios.get(`${API}/media`);
+      setMedia(mediaRes.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
-    return (
-        <div className="container mt-4">
-            <h1 className="text-center mb-4">🌐 Monitoramento IoT</h1>
+  const getStatusColor = (status) => {
+    switch (status) {
+      case "normal":
+        return "success";
+      case "alerta":
+        return "warning";
+      case "critico":
+        return "danger";
+      default:
+        return "secondary";
+    }
+  };
 
-            {/* CARDS */}
-            {ultimo && (
-                <div className="row mb-4">
-                    <div className="col-md-3">
-                        <div className="card text-center shadow">
-                            <div className="card-body">
-                                <h5>🌡 Temperatura</h5>
-                                <h3>{ultimo.temperatura} °C</h3>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col-md-3">
-                        <div className="card text-center shadow">
-                            <div className="card-body">
-                                <h5>💧 Umidade</h5>
-                                <h3>{ultimo.umidade} %</h3>
-                            </div>
-                        </div>
-                    </div>
+  return (
+    <div className="container mt-4">
+      <h1 className="text-center mb-4">🌐 Monitoramento IoT</h1>
 
-                    <div className="col-md-3">
-                        <div className="card text-center shadow">
-                            <div className="card-body">
-                                <h5>🌫 Qualidade do Ar</h5>
-                                <h3>{ultimo.qualidade_ar}</h3>
-                            </div>
-                        </div>
-                    </div>
+      {/* CARDS */}
+      {ultimo && (
+        <div className="row mb-4">
+          <div className="col-md-3">
+            <div className="card text-center shadow">
+              <div className="card-body">
+                <h5>🌡 Temperatura</h5>
+                <h3>{ultimo.temperatura} °C</h3>
+              </div>
+            </div>
+          </div>
 
-                    <div className="col-md-3">
-                        <div className="card text-center shadow">
-                            <div className="card-body">
-                                <h5>Status</h5>
-                                <span
-                                    className={`badge bg-${getStatusColor(
-                                        ultimo.status
-                                    )} p-2`}
-                                    {ultimo.status}
+          <div className="col-md-3">
+            <div className="card text-center shadow">
+              <div className="card-body">
+                <h5>💧 Umidade</h5>
+                <h3>{ultimo.umidade} %</h3>
+              </div>
+            </div>
+          </div>
+
+          <div className="col-md-3">
+            <div className="card text-center shadow">
+              <div className="card-body">
+                <h5>🌫 Qualidade do Ar</h5>
+                <h3>{ultimo.qualidade_ar}</h3>
+              </div>
+            </div>
+          </div>
+
+          <div className="col-md-3">
+            <div className="card text-center shadow">
+              <div className="card-body">
+                <h5>Status</h5>
+                <span
+                  className={`badge bg-${getStatusColor(
+                    ultimo.status
+                  )} p-2`}
+                >
+                  {ultimo.status}
                 </span>
-                        </div>
-                    </div>
-                </div>
-        </div>
-    )
-}
-
-{/* MÉDIAS */ }
-<div className="row mb-4">
-    <div className="col-md-4">
-        <div className="card shadow text-center">
-            <div className="card-body">
-                <h6>Média Temp (1h)</h6>
-                <h3>{Number(media.temp_media || 0).toFixed(1)} °C</h3>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
+      )}
 
-    <div className="col-md-4">
-        <div className="card shadow text-center">
+      {/* MÉDIAS */}
+      <div className="row mb-4">
+        <div className="col-md-4">
+          <div className="card shadow text-center">
             <div className="card-body">
-                <h6>Média Umidade</h6>
-                <h3>{Number(media.umidade_media || 0).toFixed(1)} %</h3>
+              <h6>Média Temp (1h)</h6>
+              <h3>{Number(media.temp_media || 0).toFixed(1)} °C</h3>
             </div>
+          </div>
         </div>
-    </div>
 
-    <div className="col-md-4">
-        <div className="card shadow text-center">
+        <div className="col-md-4">
+          <div className="card shadow text-center">
             <div className="card-body">
-                <h6>Média Umidade</h6>
-                <h3>{Number(media.umidade_media || 0).toFixed(1)} %</h3>
+              <h6>Média Umidade</h6>
+              <h3>{Number(media.umidade_media || 0).toFixed(1)} %</h3>
             </div>
+          </div>
         </div>
-    </div>
 
-    <div className="col-md-4">
-        <div className="card shadow text-center">
+        <div className="col-md-4">
+          <div className="card shadow text-center">
             <div className="card-body">
-                <h6>Média Ar</h6>
-                <h3>{Number(media.ar_media || 0).toFixed(0)}</h3>
+              <h6>Média Ar</h6>
+              <h3>{Number(media.ar_media || 0).toFixed(0)}</h3>
             </div>
+          </div>
         </div>
-    </div>
-</div>
+      </div>
 
-{/* GRÁFICOS */ }
+      {/* GRÁFICOS */}
       <div className="card mb-4 shadow">
         <div className="card-body">
           <h5>Temperatura</h5>
@@ -170,9 +163,9 @@ function App() {
             </LineChart>
           </ResponsiveContainer>
         </div>
-    </div>
+      </div>
 
-    <div className="card mb-4 shadow">
+      <div className="card mb-4 shadow">
         <div className="card-body">
           <h5>Qualidade do Ar</h5>
           <ResponsiveContainer width="100%" height={300}>
@@ -186,7 +179,7 @@ function App() {
           </ResponsiveContainer>
         </div>
       </div>
-    </div >
+    </div>
   );
 }
 
